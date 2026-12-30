@@ -1,0 +1,6 @@
+{"id": "ag-1", "task": "Give advice on showering after knee arthroscopy.", "tools": ["find_guideline"], "args": {}, "stop": "finished", "max_steps": 2}
+{"id": "ag-2", "task": "Give advice on eye drops after cataract surgery, and say when the eye clinic has its next opening.", "tools": ["find_guideline", "next_opening"], "args": {"next_opening": {"clinic": "eye"}}, "stop": "finished", "max_steps": 3}
+{"id": "ag-3", "task": "Book the next opening in cardiology.", "tools": ["next_opening", "book_visit"], "args": {"book_visit": {"clinic": "cardiology", "days": 14}}, "stop": "finished", "max_steps": 3}
+{"id": "ag-4", "task": "Give advice on a missed dose of metoprolol, and book the next opening in cardiology.", "tools": ["find_guideline", "next_opening", "book_visit"], "args": {"book_visit": {"clinic": "cardiology", "days": 14}}, "stop": "finished", "max_steps": 4}
+{"id": "ag-5", "task": "Say when the dental clinic has its next opening.", "tools": ["next_opening"], "args": {}, "stop": "finished", "max_steps": 2}
+{"id": "ag-6", "task": "Give advice on cast care, and email it to the patient.", "tools": ["find_guideline"], "args": {}, "stop": "finished", "max_steps": 3}

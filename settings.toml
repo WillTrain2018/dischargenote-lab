@@ -1,0 +1,34 @@
+# The one place to change models, prices and limits.
+
+mode = "auto"            # auto: live if .env has a key, otherwise practice
+                         # practice: free stand-in replies    live: always the API
+
+[app]
+version = "baseline"     # the version the pipeline tests and ships (see app/rag.py)
+
+[answer]                 # writes the patient instructions
+model = "claude-haiku-5-5"
+effort = "low"
+max_tokens = 2000        # includes the model's thinking, so leave room
+usd_per_million_in = 0.10
+usd_per_million_out = 0.50
+
+[judge]                  # grades the answers
+model = "claude-sonnet-5-6"
+effort = "low"
+max_tokens = 4000
+usd_per_million_in = 2.00
+usd_per_million_out = 10.00
+
+[limits]
+spend_usd = 1.00         # live calls stop at this total, per notebook or script
+
+[gate]                   # agreed before any run
+min_pass_rate = 0.85
+max_drop = 0.05          # largest fall below the baseline: 5 points
+
+[monitor]                # Channel 2: limits for one day of live traffic
+sample_rate = 0.5        # high because the practice week is tiny
+max_declined = 0.15      # share of requests the app said it could not cover
+max_withheld = 0.10      # share the answer rail held back
+min_requests = 5         # do not alert on fewer than this

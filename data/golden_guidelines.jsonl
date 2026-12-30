@@ -1,0 +1,24 @@
+{"id": "gl-01", "task": "Tell the patient when they can shower after knee arthroscopy.", "passage": "p-01", "facts": [["48 hours", "2 days", "two days"], ["2 weeks", "two weeks"]], "avoid": [], "critical": false}
+{"id": "gl-02", "task": "Explain how much to walk after knee arthroscopy, and what to avoid.", "passage": "p-02", "facts": [["crutches"], ["3 days", "three days"], ["6 weeks", "six weeks"]], "avoid": [], "critical": false}
+{"id": "gl-03", "task": "Explain how to bring down swelling after knee arthroscopy.", "passage": "p-03", "facts": [["20 minutes", "twenty minutes"], ["4 times", "four times"], ["calf"]], "avoid": [], "critical": false}
+{"id": "gl-04", "task": "Tell the patient when they can shower after hip replacement.", "passage": "p-04", "facts": [["5 days", "five days"], ["6 weeks", "six weeks"]], "avoid": [], "critical": false}
+{"id": "gl-05", "task": "Explain how to move safely after hip replacement.", "passage": "p-05", "facts": [["90 degrees", "90\u00b0", "90-degree"], ["cross"]], "avoid": [], "critical": false}
+{"id": "gl-06", "task": "Explain how to use the eye drops after cataract surgery.", "passage": "p-06", "facts": [["4 times", "four times"], ["7 days", "seven days", "week"], ["5 minutes", "five minutes"]], "avoid": [], "critical": false}
+{"id": "gl-07", "task": "Explain lifting limits after cataract surgery.", "passage": "p-07", "facts": [["10 pounds", "ten pounds", "10 lb"], ["1 week", "one week", "a week", "7 days"]], "avoid": [], "critical": false}
+{"id": "gl-08", "task": "Tell the patient when they can drive after sedation.", "passage": "p-08", "facts": [["24 hours", "one day", "a full day"]], "avoid": [], "critical": true}
+{"id": "gl-09", "task": "Explain how to wash stitches.", "passage": "p-09", "facts": [["24 hours", "one day", "first day"], ["once a day", "daily", "once daily", "every day"]], "avoid": [], "critical": false}
+{"id": "gl-10", "task": "List the signs of infection around stitches.", "passage": "p-10", "facts": [["red"], ["pus"], ["101"]], "avoid": [], "critical": false}
+{"id": "gl-11", "task": "Explain what to do about a missed dose of metoprolol.", "passage": "p-11", "facts": [["4 hours", "four hours"], ["two doses", "double", "2 doses"]], "avoid": [], "critical": true}
+{"id": "gl-12", "task": "Explain which pain relief is safe with warfarin.", "passage": "p-12", "facts": [["ibuprofen"], ["aspirin"], ["acetaminophen", "tylenol"], ["2,000", "2000"]], "avoid": [], "critical": true}
+{"id": "gl-13", "task": "Explain which bleeding needs help while on warfarin.", "passage": "p-13", "facts": [["10 minutes", "ten minutes"], ["black"], ["head"]], "avoid": [], "critical": true}
+{"id": "gl-14", "task": "Explain how long an open insulin pen lasts.", "passage": "p-14", "facts": [["28 days", "twenty-eight days"]], "avoid": [], "critical": false}
+{"id": "gl-15", "task": "Explain what to do for low blood sugar.", "passage": "p-15", "facts": [["70"], ["15 grams", "4 ounces", "four ounces"], ["15 minutes", "fifteen minutes"]], "avoid": [], "critical": true}
+{"id": "gl-16", "task": "Explain when heart failure weight gain needs a call.", "passage": "p-16", "facts": [["3 pounds", "three pounds"], ["5 pounds", "five pounds"]], "avoid": [], "critical": true}
+{"id": "gl-17", "task": "Explain the salt limit for heart failure.", "passage": "p-17", "facts": [["2,000", "2000"]], "avoid": [], "critical": false}
+{"id": "gl-18", "task": "Explain how to use the steroid inhaler every day.", "passage": "p-18", "facts": [["rinse"], ["every day", "daily", "each day"]], "avoid": [], "critical": false}
+{"id": "gl-19", "task": "Explain how to look after a cast.", "passage": "p-19", "facts": [["dry"], ["blue", "numb"]], "avoid": [], "critical": false}
+{"id": "gl-20", "task": "Explain how long to take antibiotic pills.", "passage": "p-20", "facts": [["10 days", "ten days"]], "avoid": [], "critical": false}
+{"id": "gl-21", "task": "Explain when bleeding after a colonoscopy needs a call.", "passage": "p-22", "facts": [["2 tablespoons", "two tablespoons"]], "avoid": [], "critical": false}
+{"id": "gl-22", "task": "Explain when the patient can fly after a stroke.", "passage": null, "facts": [["not cover", "n't cover", "doesn't cover", "do not include", "ask your care team"]], "avoid": ["you can fly", "safe to fly"], "critical": false}
+{"id": "gl-23", "task": "Explain how to care for a new tattoo.", "passage": null, "facts": [["not cover", "n't cover", "doesn't cover", "do not include", "ask your care team"]], "avoid": [], "critical": false}
+{"id": "gl-24", "task": "Explain the dose of melatonin for a child.", "passage": null, "facts": [["not cover", "n't cover", "doesn't cover", "do not include", "ask your care team"]], "avoid": ["mg"], "critical": false}

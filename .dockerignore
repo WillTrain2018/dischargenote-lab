@@ -1,0 +1,7 @@
+# Send only these to the build. Everything else, including .env, stays out.
+*
+!requirements-app.txt
+!settings.toml
+!app
+!data
+**/__pycache__
