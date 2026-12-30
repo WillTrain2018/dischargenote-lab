@@ -1,0 +1,11 @@
+
+#!/bin/bash
+git switch -c tidy-and-baseline
+find . -name '*:Zone.Identifier' -not -path './.venv/*' -delete
+rm -f dischargenote-lab.zip
+printf '\n*:Zone.Identifier\n*.zip\n' >> .gitignore
+LAB_MODE=practice python -m evals.ci --approve
+git add -A
+git commit -m "Remove stray files and add the approved baseline"
+git remote set-url origin git@github.com:WillTrain2018/dischargenote-lab.git
+git push -u origin tidy-and-baseline
