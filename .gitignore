@@ -1,6 +1,12 @@
-
-*:Zone.Identifier
-*.zip
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.eval_cache/
+.progress.json
+.undo/
+runs/
 
 *:Zone.Identifier
 *.zip
