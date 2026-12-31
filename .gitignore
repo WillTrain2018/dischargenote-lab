@@ -7,3 +7,6 @@ __pycache__/
 .progress.json
 .undo/
 runs/
+
+*:Zone.Identifier
+*.zip
