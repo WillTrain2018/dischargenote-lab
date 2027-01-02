@@ -27,6 +27,10 @@ spend_usd = 1.00         # live calls stop at this total, per notebook or script
 min_pass_rate = 0.85
 max_drop = 0.05          # largest fall below the baseline: 5 points
 
+[rag]                    # index control (notebook 11)
+embedding = "words-v1"   # must match the version the live index was built with
+min_facts_found = 0.90   # lowest share of golden cases whose facts are retrieved
+
 [monitor]                # Channel 2: limits for one day of live traffic
 sample_rate = 0.5        # high because the practice week is tiny
 max_declined = 0.15      # share of requests the app said it could not cover

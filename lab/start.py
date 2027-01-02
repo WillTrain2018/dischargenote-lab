@@ -141,7 +141,7 @@ def progress():
     done, books = _done(), {}
     for n in CHECKS:
         books.setdefault(n.split(".")[0], []).append(n)
-    table([{"Notebook": f"0{b}", "Quick checks passed": f"{sum(n in done for n in ns)} of {len(ns)}",
+    table([{"Notebook": b.zfill(2), "Quick checks passed": f"{sum(n in done for n in ns)} of {len(ns)}",
             "Still to do": [n for n in ns if n not in done] or "none"} for b, ns in books.items()])
 
 

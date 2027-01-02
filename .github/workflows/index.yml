@@ -1,0 +1,38 @@
+name: index
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:                                   # a fresh pgvector database for this run only
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab
+          POSTGRES_DB: lab
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U lab -d lab"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Index tests
+        run: python -m pytest -q tests/rag_index
+        env:
+          RAG_DB_REQUIRED: "1"              # fail, rather than skip, if the database is down
+      - name: Build an index from these guidelines and check it
+        run: python -m ragops.release --setup
