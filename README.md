@@ -1,6 +1,6 @@
 # DischargeNote lab
 
-Nine short notebooks that build an LLM evaluation harness, one small lesson at a time. They go with the hosted tutorial. All patients and guidelines are made up, and nothing here is medical advice.
+Short notebooks that build an LLM evaluation harness, one small lesson at a time. They go with the hosted tutorial. All patients and guidelines are made up, and nothing here is medical advice.
 
 ## Set up once (WSL/Ubuntu)
 
@@ -17,23 +17,31 @@ python -m pytest -q
 code .
 ```
 
-pytest should report `36 passed`. Keep the folder in your Ubuntu home, not under `/mnt/c`, where files are slower.
+pytest should report `46 passed, 20 skipped`. The skipped ones need the notebook 11 database. Keep the folder in your Ubuntu home, not under `/mnt/c`, where files are slower.
 
 In VSCode, install the suggested extensions if asked. Open `notebooks/00_setup.ipynb`, choose **Select Kernel → Python Environments → .venv**, and run the cells from the top.
 
-## Already have notebooks 00 to 05?
+## Add notebook 11 to a lab you already have
 
-From the folder that holds both your `dischargenote-lab` folder and the new zip file:
+From the folder that holds both your `dischargenote-lab` folder and `notebook-11-update.zip`:
 
 ```bash
-unzip -o dischargenote-lab.zip
 cd dischargenote-lab
+git switch main && git pull
+git switch -c add-notebook-11
+unzip -o ../notebook-11-update.zip -d ..
 source .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
+git add -A
+git status --short
+git commit -m "Add notebook 11: index control"
+git push -u origin add-notebook-11
 ```
 
-This keeps your `.env`, your approved baseline and your quick-check progress. It replaces the notebooks and code, including any edits you made to `app/dose.py`.
+Open a pull request and merge it once the checks pass. Then run `git switch main && git pull`, and open `notebooks/11_index_control.ipynb`.
+
+This keeps your `.env`, your approved baseline and your quick-check progress. Notebooks 00 to 08 don't change.
 
 ## Practice mode and live mode
 
@@ -58,8 +66,9 @@ Notebook 00, lesson 0.3 shows how to add your key. Never put it in a notebook or
 | 06 Guardrails and agents | Guardrails, the tool loop, red teaming, mutation testing |
 | 07 Container and CI | A tested container, and the same gate in GitHub Actions |
 | 08 Live monitoring | Alerts on live traffic, and failures that become tests |
+| 11 Index control | Refusing a bad search index, switching safely, and rolling back. You write five parts |
 
-Notebook 07 needs Docker Desktop with WSL integration switched on, and a GitHub account.
+Notebooks 09 and 10 come later. Notebooks 07 and 11 need Docker Desktop with WSL integration switched on, and 07 needs a GitHub account.
 
 ## Useful commands
 
@@ -73,6 +82,9 @@ python -m evals.red_team                                                    # at
 python -m evals.mutate                                                      # test the tests, free
 python -m evals.monitor                                                     # check the simulated live week
 LAB_MODE=practice python -m evals.run_eval                                  # force practice mode
+docker compose up -d --wait                                                 # start the notebook 11 database
+python -m ragops.release                                                    # build an index and check it
+python -m lab.gaps catch-up 11a                                             # put one of the lab's answers in
 ```
 
 If a notebook stops while a file is deliberately broken, run its first cell again. That puts the file back.

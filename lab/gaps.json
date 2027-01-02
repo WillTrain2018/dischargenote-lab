@@ -1,0 +1,82 @@
+{
+ "11a": {
+  "name": "Choose which guidelines belong",
+  "test": "tests/rag_index/test_gap_11a_belongs.py",
+  "stub": "BELONGS = \"\"\"\n    TRUE\n\"\"\"\n# TODO: TRUE lets everything in. Write the condition that belongs after WHERE.\n",
+  "hints": [
+   "Two columns matter: status and expires_on. Look at the values in the table in lesson 11.3.",
+   "Keep a guideline when its status is 'current' AND it has not expired. Most guidelines have no end date, which SQL stores as NULL. Comparing anything with NULL is never true, so check for it separately.",
+   "Shape:  status = '...'  AND (expires_on IS ... OR expires_on > %(today)s)   The brackets matter, because AND is worked out before OR."
+  ],
+  "mistake": {
+   "what": "Leave out the brackets",
+   "code": "BELONGS = \"\"\"\n    status = 'current'\n    AND expires_on IS NULL OR expires_on > %(today)s\n\"\"\"\n"
+  },
+  "file": "ragops/index.py",
+  "solution": "BELONGS = \"\"\"\n    status = 'current'\n    AND (expires_on IS NULL OR expires_on > %(today)s)\n\"\"\"\n"
+ },
+ "11b": {
+  "name": "Find the missing documents",
+  "test": "tests/rag_index/test_gap_11b_missing.py",
+  "stub": "    # TODO: list the guidelines that belong in the index but have no passage in this build.\n    return []\n",
+  "hints": [
+   "You want guidelines with no match in passages. A LEFT JOIN keeps every guideline, and fills the passage columns with NULL where there is no match.",
+   "Join on three things: doc_id, version, and p.build_id = %(build)s. Put the build in the ON part, not in WHERE. Then keep the rows WHERE the guideline belongs AND p.doc_id IS NULL.",
+   "Shape:\nrows = db.execute(f\"\"\"\n    SELECT g.doc_id FROM guidelines g\n    LEFT JOIN passages p ON ... AND ... AND p.build_id = %(build)s\n    WHERE {BELONGS} AND p.doc_id IS NULL\n    ORDER BY g.doc_id\"\"\", {\"build\": build_id, \"today\": date.today()})\nreturn [row[0] for row in rows]"
+  ],
+  "mistake": {
+   "what": "Check the build in WHERE instead of in the join",
+   "code": "    rows = db.execute(f\"\"\"\n        SELECT g.doc_id FROM guidelines g\n        LEFT JOIN passages p ON p.doc_id = g.doc_id AND p.version = g.version\n        WHERE {BELONGS} AND p.doc_id IS NULL AND p.build_id = %(build)s\n        ORDER BY g.doc_id\n    \"\"\", {\"build\": build_id, \"today\": date.today()})\n    return [row[0] for row in rows]\n"
+  },
+  "file": "ragops/index.py",
+  "solution": "    rows = db.execute(f\"\"\"\n        SELECT g.doc_id\n        FROM guidelines g\n        LEFT JOIN passages p\n               ON p.doc_id = g.doc_id AND p.version = g.version AND p.build_id = %(build)s\n        WHERE {BELONGS}\n          AND p.doc_id IS NULL\n        ORDER BY g.doc_id\n    \"\"\", {\"build\": build_id, \"today\": date.today()})\n    return [row[0] for row in rows]\n"
+ },
+ "11c": {
+  "name": "Decide when to refuse a build",
+  "test": "tests/rag_index/test_gap_11c_refuse.py",
+  "stub": "    # TODO: add a reason for each of the other five problems. The first two are done for you, above.\n",
+  "hints": [
+   "Print check_build(db, build_id) and read its keys. Apart from build, each key that the two finished checks do not use is part of a reason to refuse.",
+   "The five are: embedding differs from app_embedding; missing has documents in it; out_of_date has guidelines in it; critical_lost has cases in it; facts_found is below lowest.",
+   "Shape, five times over:\nif check[\"missing\"]:\n    reasons.append(\"documents are missing: \" + \", \".join(check[\"missing\"]))\nAn empty list counts as False, so 'if check[\"missing\"]:' is enough. For the last one, use < and not <=, so a build exactly on the limit is allowed."
+  ],
+  "mistake": {
+   "what": "Trust the average, and leave out the critical cases",
+   "code": "    if check[\"embedding\"] != check[\"app_embedding\"]:\n        reasons.append(\"the index and the app use different embedding versions\")\n    if check[\"missing\"]:\n        reasons.append(\"documents are missing\")\n    if check[\"out_of_date\"]:\n        reasons.append(\"out-of-date guidelines are included\")\n    if check[\"facts_found\"] < lowest:\n        reasons.append(\"too few cases find their facts\")\n"
+  },
+  "file": "ragops/release.py",
+  "solution": "    if check[\"embedding\"] != check[\"app_embedding\"]:\n        reasons.append(\"the index and the app use different embedding versions\")\n    if check[\"missing\"]:\n        reasons.append(\"documents are missing: \" + \", \".join(check[\"missing\"]))\n    if check[\"out_of_date\"]:\n        reasons.append(\"out-of-date guidelines are included: \" + \", \".join(check[\"out_of_date\"]))\n    if check[\"critical_lost\"]:\n        reasons.append(\"critical cases lost their facts: \" + \", \".join(check[\"critical_lost\"]))\n    if check[\"facts_found\"] < lowest:\n        reasons.append(\"too few cases find their facts\")\n"
+ },
+ "11d": {
+  "name": "Switch safely",
+  "test": "tests/rag_index/test_gap_11d_switch.py",
+  "stub": "    # TODO: point live_index at to_build, and add a row to switch_log. Both, or neither.\n    raise NotImplementedError(\"gap 11d: switch() is not written yet\")\n",
+  "hints": [
+   "You need two statements: an UPDATE on live_index, and an INSERT into switch_log with from_build, to_build, who and reason.",
+   "Outside a transaction, each statement is saved at once. If the second fails, the first has already happened. Put both inside 'with db.transaction():' so that a failure undoes both.",
+   "Shape:\nwith db.transaction():\n    db.execute(\"UPDATE live_index SET build_id = %s\", (to_build,))\n    db.execute(\"INSERT INTO switch_log (from_build, to_build, who, reason) VALUES (%s, %s, %s, %s)\",\n               (from_build, ..., ..., ...))"
+  ],
+  "mistake": {
+   "what": "Leave out the transaction",
+   "code": "    db.execute(\"UPDATE live_index SET build_id = %s\", (to_build,))\n    db.execute(\"INSERT INTO switch_log (from_build, to_build, who, reason) VALUES (%s, %s, %s, %s)\",\n               (from_build, to_build, who, reason))\n"
+  },
+  "file": "ragops/release.py",
+  "solution": "    with db.transaction():\n        db.execute(\"UPDATE live_index SET build_id = %s\", (to_build,))\n        db.execute(\"INSERT INTO switch_log (from_build, to_build, who, reason) VALUES (%s, %s, %s, %s)\",\n                   (from_build, to_build, who, reason))\n"
+ },
+ "11e": {
+  "name": "Find the way back",
+  "test": "tests/rag_index/test_gap_11e_rollback.py",
+  "stub": "    # TODO: return the build to go back to, or None if there isn't one.\n    return None\n",
+  "hints": [
+   "The history is in switch_log. Each row's from_build was live until that switch. The newest rows are the most recent.",
+   "JOIN switch_log to builds on b.id = l.from_build, so you can see each build's status. Leave out builds marked 'bad', and the one that is live now.",
+   "Shape:\nrow = db.execute(\"\"\"\n    SELECT l.from_build FROM switch_log l JOIN builds b ON ...\n    WHERE b.status <> 'bad' AND l.from_build <> %s\n    ORDER BY l.id DESC LIMIT 1\"\"\", (live_build(db),)).fetchone()\nreturn row[0] if row else None"
+  ],
+  "mistake": {
+   "what": "Take the last row of the log without looking at its status",
+   "code": "    row = db.execute(\"SELECT from_build FROM switch_log ORDER BY id DESC LIMIT 1\").fetchone()\n    return row[0] if row else None\n"
+  },
+  "file": "ragops/release.py",
+  "solution": "    row = db.execute(\"\"\"\n        SELECT l.from_build\n        FROM switch_log l\n        JOIN builds b ON b.id = l.from_build\n        WHERE b.status <> 'bad'\n          AND l.from_build <> %s\n        ORDER BY l.id DESC\n        LIMIT 1\n    \"\"\", (live_build(db),)).fetchone()\n    return row[0] if row else None\n"
+ }
+}

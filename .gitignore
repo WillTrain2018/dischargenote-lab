@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 .eval_cache/
 .progress.json
+.hints.json
 .undo/
 runs/
 
